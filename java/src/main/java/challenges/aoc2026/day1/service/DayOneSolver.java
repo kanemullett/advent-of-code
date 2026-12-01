@@ -24,6 +24,10 @@ public class DayOneSolver implements DaySolver {
 
     @Override
     public String taskTwo() {
-        return null;
+        final List<Integer> idList = inputLines.stream()
+            .map(Integer::parseInt)
+            .toList();
+
+        return String.valueOf(containerService.calculateProductOfLeastCommonIds(idList));
     }
 }

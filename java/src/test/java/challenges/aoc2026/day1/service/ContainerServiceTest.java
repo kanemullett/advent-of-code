@@ -26,4 +26,16 @@ public class ContainerServiceTest {
         // Then
         assertEquals(186276, idProduct);
     }
+
+    @Test
+    void shouldCalculateProductOfLeastCommonIds() {
+        // Given
+        final List<Integer> idList = List.of(57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76);
+
+        // When
+        final Integer idProduct = containerService.calculateProductOfLeastCommonIds(idList);
+
+        // Then
+        assertEquals(193050, idProduct);
+    }
 }

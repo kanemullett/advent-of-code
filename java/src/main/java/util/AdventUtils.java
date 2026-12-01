@@ -3,11 +3,13 @@ package util;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.ArrayList;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
-import java.util.Scanner;
 
 /**
  * Class to handle common utility methods for Advent of Code.
@@ -28,17 +30,20 @@ public class AdventUtils {
      * @return List of file lines from the day's input file.
      */
     public static List<String> parseInput(Integer year, Integer day) {
-        final File file = new File(String.format("./src/main/resources/aoc%s/day%s.txt", year, day));
-        final List<String> lines = new ArrayList<>();
+        // Load from the classpath so this works regardless of the working directory
+        final String resource = String.format("aoc%s/day%s.txt", year, day);
 
-        try (Scanner scanner = new Scanner(file)) {
-            while (scanner.hasNextLine()) {
-                lines.add(scanner.nextLine());
+        try (InputStream stream = AdventUtils.class.getClassLoader().getResourceAsStream(resource)) {
+            if (stream == null) {
+                LOGGER.error("Input file not found on classpath: {}", resource);
+                return List.of();
             }
-        } catch (FileNotFoundException e) {
-            LOGGER.error("Input file not found: {}", file.getAbsolutePath());
-        }
 
-        return lines;
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
+                return reader.lines().toList();
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException("Failed to read input file: " + resource, e);
+        }
     }
 }

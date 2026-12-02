@@ -19,7 +19,7 @@ public class DayOneSolver implements DaySolver {
             .map(Integer::parseInt)
             .toList();
 
-        return String.valueOf(containerService.calculateProductOfMostCommonIds(idList));
+        return String.valueOf(containerService.calculateProductOfThreeIds(idList, true));
     }
 
     @Override
@@ -28,6 +28,6 @@ public class DayOneSolver implements DaySolver {
             .map(Integer::parseInt)
             .toList();
 
-        return String.valueOf(containerService.calculateProductOfLeastCommonIds(idList));
+        return String.valueOf(containerService.calculateProductOfThreeIds(idList, false));
     }
 }

@@ -21,7 +21,7 @@ public class ContainerServiceTest {
         final List<Integer> idList = List.of(57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76);
 
         // When
-        final Integer idProduct = containerService.calculateProductOfMostCommonIds(idList);
+        final Integer idProduct = containerService.calculateProductOfThreeIds(idList, true);
 
         // Then
         assertEquals(186276, idProduct);
@@ -33,7 +33,7 @@ public class ContainerServiceTest {
         final List<Integer> idList = List.of(57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76);
 
         // When
-        final Integer idProduct = containerService.calculateProductOfLeastCommonIds(idList);
+        final Integer idProduct = containerService.calculateProductOfThreeIds(idList, false);
 
         // Then
         assertEquals(193050, idProduct);

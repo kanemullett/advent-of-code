@@ -22,6 +22,8 @@ public class DayTwoSolver implements DaySolver {
 
     @Override
     public String taskTwo() {
-        return null;
+        final List<String> program = List.of(inputLines.getFirst().split(""));
+
+        return String.valueOf(waypointService.calculateMaximumTravelDistance(program));
     }
 }

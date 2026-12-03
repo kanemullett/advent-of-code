@@ -1,13 +1,12 @@
 package challenges.aoc2026.day3.service;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map.Entry;
-import java.util.function.Function;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
 import challenges.aoc2026.day3.model.Forest;
+import challenges.aoc2026.day3.model.MovementVector;
 import challenges.aoc2026.day3.model.Tree;
-import model.CoordinatePair;
 
 public class ForestService {
 
@@ -15,35 +14,56 @@ public class ForestService {
         // Empty constructor for dependency injection
     }
 
-    public Integer countSquares(Forest forest) {
+    public Integer countSquares(Forest forest, boolean allowRotation) {
         return forest.getTrees().stream()
-            .collect(Collectors.toMap(Function.identity(), tree -> getOppositeCorners(forest, tree)))
-            .entrySet().stream()
-            .filter(entry -> !entry.getValue().isEmpty())
-            .map(entry -> validateSquares(forest, entry))
+            .map(tree -> findSquares(forest, tree, allowRotation))
             .flatMap(List::stream)
-            .filter(valid -> valid)
             .toList().size();
     }
 
-    private List<Tree> getOppositeCorners(Forest forest, Tree topLeft) {
+    private List<List<Tree>> findSquares(Forest forest, Tree topLeft, boolean allowRotation) {
         return forest.getTrees().stream()
             .filter(tree -> !tree.equals(topLeft))
-            .filter(tree -> tree.getPosition().getXCoordinate() > topLeft.getPosition().getXCoordinate() || tree.getPosition().getYCoordinate() > topLeft.getPosition().getYCoordinate())
-            .filter(tree -> calculateGradient(topLeft.getPosition(), tree.getPosition()) == 1.0)
+            .filter(topRight -> {
+                final MovementVector vector = findVector(topLeft, topRight);
+                if (!allowRotation && !(vector.getXDistance() == 0 || vector.getYDistance() == 0)) {
+                    return false;
+                }
+                return vector.getXDistance() > 0 && vector.getYDistance() >= 0;
+            })
+            .map(topRight -> {
+                final List<Tree> corners = new ArrayList<Tree>(List.of(topLeft, topRight));
+                final MovementVector originalVector = findVector(topLeft, topRight);
+                Tree currentCorner = topRight;
+                MovementVector rotated = rotate(originalVector);
+                for (int i = 0; i < 2; i++) {
+                    Optional<Tree> nextCorner = findNext(forest, currentCorner, rotated);
+                    if (nextCorner.isEmpty()) {
+                        return List.<Tree>of();
+                    }
+                    
+                    currentCorner = nextCorner.get();
+                    corners.add(currentCorner);
+                    rotated = rotate(rotated);
+                }
+                return corners;
+            })
+            .filter(cornerList -> !cornerList.isEmpty())
             .toList();
     }
 
-    private float calculateGradient(CoordinatePair firstCoordinatePair, CoordinatePair secondCoordinatePair) {
-        return ((float) firstCoordinatePair.getYCoordinate() - secondCoordinatePair.getYCoordinate()) / (firstCoordinatePair.getXCoordinate() - secondCoordinatePair.getXCoordinate());
+    private MovementVector findVector(Tree topLeft, Tree topRight) {
+        return MovementVector.of(topRight.getPosition().getXCoordinate() - topLeft.getPosition().getXCoordinate(), topRight.getPosition().getYCoordinate() - topLeft.getPosition().getYCoordinate());
     }
 
-    private List<Boolean> validateSquares(Forest forest, Entry<Tree, List<Tree>> cornerEntry) {
-        return cornerEntry.getValue().stream()
-            .map(bottomRight -> forest.getTrees().stream()
-                .filter(tree -> (tree.getPosition().getXCoordinate().equals(cornerEntry.getKey().getPosition().getXCoordinate()) && tree.getPosition().getYCoordinate().equals(bottomRight.getPosition().getYCoordinate()))
-                    || tree.getPosition().getXCoordinate().equals(bottomRight.getPosition().getXCoordinate()) && tree.getPosition().getYCoordinate().equals(cornerEntry.getKey().getPosition().getYCoordinate()))
-                .toList().size() == 2)
-            .toList();
+    private MovementVector rotate(MovementVector vector) {
+        return MovementVector.of(-vector.getYDistance(), vector.getXDistance());
+    }
+
+    private Optional<Tree> findNext(Forest forest, Tree current, MovementVector vector) {
+        return forest.getTrees().stream()
+            .filter(tree -> tree.getPosition().getXCoordinate() == current.getPosition().getXCoordinate() + vector.getXDistance() 
+                && tree.getPosition().getYCoordinate() == current.getPosition().getYCoordinate() + vector.getYDistance())
+            .findFirst();
     }
 }

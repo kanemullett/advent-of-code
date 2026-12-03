@@ -18,11 +18,13 @@ public class DayThreeSolver implements DaySolver {
     public String taskOne() {
         final Forest forest = Forest.of(inputLines);
 
-        return String.valueOf(forestService.countSquares(forest));
+        return String.valueOf(forestService.countSquares(forest, false));
     }
 
     @Override
     public String taskTwo() {
-        return null;
+        final Forest forest = Forest.of(inputLines);
+
+        return String.valueOf(forestService.countSquares(forest, true));
     }
 }

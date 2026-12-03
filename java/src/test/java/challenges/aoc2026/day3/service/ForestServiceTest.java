@@ -18,7 +18,7 @@ public class ForestServiceTest {
     }
 
     @Test
-    void shouldCountSquaresInForest() {
+    void shouldCountSquaresInForestWithNoRotation() {
         // Given
         final Forest forest = Forest.of(
             List.of(
@@ -31,9 +31,31 @@ public class ForestServiceTest {
         );
 
         // When
-        final Integer squareCount = forestService.countSquares(forest);
+        final Integer squareCount = forestService.countSquares(forest, false);
 
         // Then
         assertEquals(30, squareCount);
+    }
+
+    @Test
+    void shouldCountSquaresInForestWithRotation() {
+        // Given
+        final Forest forest = Forest.of(
+            List.of(
+                "#######",
+                "#######",
+                "#######",
+                "#######",
+                "#######",
+                "#######",
+                "#######"
+            )
+        );
+
+        // When
+        final Integer squareCount = forestService.countSquares(forest, true);
+
+        // Then
+        assertEquals(196, squareCount);
     }
 }

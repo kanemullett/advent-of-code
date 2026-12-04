@@ -20,6 +20,6 @@ public class DayFourSolver implements DaySolver {
 
     @Override
     public String taskTwo() {
-        return null;
+        return String.valueOf(printerService.calculateCost(String.join("", inputLines)));
     }
 }

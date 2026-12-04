@@ -15,4 +15,8 @@ public class PrinterService {
             .mapToInt(new InstructionCostCalculatorFunction())
             .sum();
     }
+
+    public Integer calculateCost(String barcode) {
+        return calculateTotalCost(List.of(barcode));
+    }
 }

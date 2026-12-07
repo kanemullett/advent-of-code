@@ -21,9 +21,21 @@ public class MicrowaveServiceTest {
         final Microwave microwave = Microwave.of("[9] [*9] [/2] [1->9] [oct] [bksp]");
 
         // When
-        final Integer total = microwaveService.calculateTotalOfThreePressReachableNumbers(microwave);
+        final Integer total = microwaveService.calculateTotalOfReachableNumbers(microwave, 3, null);
 
         // Then
         assertEquals(4268, total);
+    }
+
+    @Test
+    void shouldCalculateTotalOfAllNumbersReachableWithFourDisplayLimit() {
+        // Given
+        final Microwave microwave = Microwave.of("[9] [*9] [/2] [1->9] [oct] [bksp]");
+
+        // When
+        final Integer total = microwaveService.calculateTotalOfReachableNumbers(microwave, null, 4);
+
+        // Then
+        assertEquals(35332647, total);
     }
 }

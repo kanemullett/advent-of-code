@@ -18,11 +18,13 @@ public class DayFiveSolver implements DaySolver {
     public String taskOne() {
         final Microwave microwave = Microwave.of(inputLines.get(0));
 
-        return String.valueOf(microwaveService.calculateTotalOfThreePressReachableNumbers(microwave));
+        return String.valueOf(microwaveService.calculateTotalOfReachableNumbers(microwave, 3, null));
     }
 
     @Override
     public String taskTwo() {
-        return null;
+        final Microwave microwave = Microwave.of(inputLines.get(0));
+
+        return String.valueOf(microwaveService.calculateTotalOfReachableNumbers(microwave, null, 4));
     }
 }

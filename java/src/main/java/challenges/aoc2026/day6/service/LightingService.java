@@ -116,10 +116,10 @@ public class LightingService {
             return 0;
         }
 
-        return hello(List.of(start), end, system);
+        return findDistance(List.of(start), end, system);
     }
 
-    private int hello(List<Light> lights, Light end, LightingSystem system) {
+    private int findDistance(List<Light> lights, Light end, LightingSystem system) {
         final List<Integer> adjacent = lights.stream()
             .map(Light::getAdjacent)
             .flatMap(List::stream)
@@ -133,7 +133,7 @@ public class LightingService {
         final List<Light> nextStep = system.getLights().stream()
             .filter(light -> adjacent.contains(light.getNumber()))
             .toList();
-        return 1 + hello(nextStep, end, system);
+        return 1 + findDistance(nextStep, end, system);
     }
 
     private CoordinatePair findCoordinate(Integer topLeftDistance, Integer topRightDistance, Integer gridWidth) {

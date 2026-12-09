@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Optional;
 
 import challenges.aoc2026.day3.model.Forest;
-import challenges.aoc2026.day3.model.MovementVector;
 import challenges.aoc2026.day3.model.Tree;
+import model.MovementVector;
 
 public class ForestService {
 

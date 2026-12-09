@@ -1,4 +1,4 @@
-package challenges.aoc2026.day3.model;
+package model;
 
 import org.immutables.value.Value.Immutable;
 
